@@ -178,7 +178,3 @@ class Core:
         with open(FilePath, 'r') as file:
             self.run(file.read())
 
-
-t = Core()
-
-t.startCodefromFile("D:/comander/scripts/testing_programms/adding_two_numbers.cn")
