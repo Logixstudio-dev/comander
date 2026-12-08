@@ -1,36 +1,27 @@
-from kivy.app import App
-from kivy.uix.label import Label
-from kivy.uix.boxlayout import BoxLayout
+import tkinter as tk
+import Classes as cls
 
-from kivy.core.window import Window
+class Window:
 
-from tkinter import filedialog as fd
+    def __init__(self):
 
-Window.size = (500, 500)
-Window.title = "ComanderIDE Editor"
+        self.win = tk.Tk()
+        self.size = cls.Vector2D()
+        self.pos = cls.Vector2D()
+        self.name = ""
 
-class Editor(BoxLayout):
-
-    def start_stop(self):
-        code = self.ids.code_input.text.strip()
-        return code
-
-    def open_file(self):
-        with open(fd.askopenfilename(), 'r') as file:
-            self.ids.code_input.text = file.read()
-    
-    def save_file(self):
-        with open(fd.asksaveasfilename(defaultextension=".cn"), 'w') as file:
-            file.write(self.ids.code_input.text)
-
-class EditorApp(App):
-
-    def build(self):
-        return Editor()
+    def start(self):
+        self.win.geometry(str(self.size.x) + "x" + str(size.y) + "+" + str(self.pos.x)  + "+" + str(self.pos.y))
+        self.win.title = self.name
+        self.win.mainloop()
 
 
 
-if __name__ == "__main__":
-    app = EditorApp()
-    app.run()
+class Editor(Window):
+    pass
+
+
+
+class MainWin(Window):
+    pass
 

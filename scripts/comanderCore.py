@@ -179,6 +179,6 @@ class Core:
             self.run(file.read())
 
 
-t = Core()
+class LibCore:
 
-t.startCodefromFile("D:/comander/scripts/testing_programms/adding_two_numbers.cn")
+    pass
