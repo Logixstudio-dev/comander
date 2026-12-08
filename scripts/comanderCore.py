@@ -178,3 +178,7 @@ class Core:
         with open(FilePath, 'r') as file:
             self.run(file.read())
 
+
+class LibCore:
+
+    pass
