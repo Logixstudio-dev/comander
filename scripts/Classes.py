@@ -8,5 +8,12 @@ class Vector2D:
         self.x = 0
 
 
-    def getLenght():
-        return (x ** 2 + y ** 2) ** 0.5
+    def getLenght(self):
+        return (self.x ** 2 + self.y ** 2) ** 0.5
+
+    def getVector(self):
+        return [self.x, self.y]
+
+    def setVector(self, X, Y):
+        self.x = X
+        self.y = Y
