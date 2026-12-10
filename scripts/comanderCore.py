@@ -44,7 +44,7 @@ class Core:
             if i in tokens:
                 res.append([i, tokens[i]])
             elif i.startswith('"') and i.endswith('"'):
-                res.append([i, "data"])
+                res.append([i.replace('"', ''), "data"])
             elif i.startswith('/') and i.endswith('/'):
                 res.append([i, "loop"])
             elif re.fullmatch(r'[-+]?\d+[.]\d+', i) or re.fullmatch(r'[-+]?\d+', i):
@@ -174,9 +174,7 @@ class Core:
 
         return 0
 
-    def startCodefromFile(self, FilePath):
-        with open(FilePath, 'r') as file:
-            self.run(file.read())
+
 
 
 class LibCore:

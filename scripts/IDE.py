@@ -1,7 +1,7 @@
 from tkinter import *
 from tkinter import ttk
 from tkinter import filedialog as fl
-import Classes as cls
+import scripts.Classes as cls
 
 class Window():
 
@@ -28,19 +28,18 @@ class Editor(Window):
     def __init__(self):
         super().__init__()
 
-        self.open = ttk.Button(text="open")
-        self.save = ttk.Button(text="save")
+        self.open = ttk.Button(text="open", command=self.openfile)
+        self.save = ttk.Button(text="save", command=self.savefile)
         self.strt = ttk.Button(text="start")
         self.input = Text()
-        self.note = ttk.Notebook()
 
         self.initMenu()
 
     def initMenu(self):
         self.file_menu = Menu(tearoff=0)
         self.file_menu.add_command(label="New")
-        self.file_menu.add_command(label="Open")
-        self.file_menu.add_command(label="Save")
+        self.file_menu.add_command(label="Open", command=self.openfile)
+        self.file_menu.add_command(label="Save", command=self.savefile)
         self.file_menu.add_separator()
         self.file_menu.add_command(label="Settings")
         self.file_menu.add_command(label="Exit")
@@ -62,16 +61,32 @@ class Editor(Window):
 
     def packingWigets(self):
 
-        self.open.pack()
-        self.save.pack()
-        self.strt.pack()
+        
 
-        self.note.pack()
+        self.open.grid(column=0, row=0)
+        self.save.grid(column=1, row=0)
+        self.strt.grid(column=2, row=0)
+
+        self.input.grid(column=0, row=2, columnspan=3, rowspan=3)
 
     def createFrame(self):
 
         frame = ttk.Frame(self.note, borderwidth=1)
 
+    def openfile(self):
+            with open(fl.askopenfilename(), 'r') as file:
+                t = file.read()
+                self.input.delete("1.0", END)
+                self.input.insert("1.0", t)
+
+    def savefile(self):
+            with open(fl.asksaveasfilename(defaultextension=".cn"), 'w') as file:
+                t = self.input.get("1.0", END)
+                file.write(t)
+
+    def startCode(self):
+        t = self.input.get("1.0", END)
+        return t
 
 
 class MainWin(Window):
@@ -79,13 +94,3 @@ class MainWin(Window):
 
 class SettingMenu(Window):
     pass
-
-w = Editor()
-
-w.pos.setVector(300, 300)
-w.size.setVector(600, 300)
-w.name = "test"
-
-w.packingWigets()
-
-w.start()
