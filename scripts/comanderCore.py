@@ -38,7 +38,7 @@ class Core:
 
         res = []
 
-        p = re.findall(r'[-+]?\d+[.]\d+|<int>|<log>|<str>|\w+|"[^"]*"|#[^#]*#|/[^/]*/', code)
+        p = re.findall(r'[-+]?\d+[.]\d+|[-+]?\d+|<int>|<log>|<str>|\w+|"[^"]*"|#[^#]*#|/[^/]*/', code)
 
         for i in p:
             if i in tokens:
@@ -49,10 +49,12 @@ class Core:
                 res.append([i, "loop"])
             elif re.fullmatch(r'[-+]?\d+[.]\d+', i) or re.fullmatch(r'[-+]?\d+', i):
                 res.append([i, "data"])
+            elif i.startswith('#') and i.endswith('#'):
+                pass
             else:
                 print("ожидался токен или данные в позиции:" + str(i))
                 return 1
-
+        print(res)
         return res
 
     #recursive parsing of a tokenized list
@@ -84,6 +86,7 @@ class Core:
             res.append(self.parseCMD(tokenize_arr))
             if self.x >= len(tokenize_arr):
                 break
+        print(res)
         return res
 
     #running parsed list
@@ -145,7 +148,7 @@ class Core:
             elif name == "if":
                 arg = self.runCMD(CMD[1])
                 arg2 = self.runCMD(CMD[2])
-                if self.stesh[len(self.stesh) - 1] != arg:
+                if self.stesh[len(self.stesh) - 1] == arg:
                     self.y = self.loopTokens.get(arg2)
             elif name == "convert":
                 arg = self.runCMD(CMD[1])
@@ -161,17 +164,17 @@ class Core:
         c = self.parser(self.lexer(code))
         self.y = 0
         self.loopTokens = {}
-
+        self.stesh = []
+        
         for i in range(len(c)):
             if len(c[i]) == 1 and c[i][0].startswith('/') and c[i][0].endswith('/'):
                 self.loopTokens[c[i][0]] = i
         
         while self.y < len(c):
             self.runCMD(c[self.y])
-            self.y += 1
             if self.y >= len(c):
                 break
-
+            self.y += 1
         return 0
 
 
