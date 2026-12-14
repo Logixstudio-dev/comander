@@ -144,6 +144,7 @@ class Core:
                 self.stesh[-1] /= arg
             elif name == "jump":
                 arg = self.runCMD(CMD[1])
+                
                 self.y = self.loopTokens.get(arg)
             elif name == "if":
                 arg = self.runCMD(CMD[1])
