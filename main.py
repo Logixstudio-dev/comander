@@ -1,7 +1,9 @@
-import scripts.comanderCore as core
+import scripts.comanderCore as Core
+import scripts.IDE as ide
+import scripts.Classes
 
-c = core.Core()
 
-print("input file path (.cn)\n")
+
+c = Core.Core()
 
 c.startCodefromFile(input())
