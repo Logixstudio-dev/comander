@@ -9,7 +9,12 @@ class Window():
 
     def __init__(self):
 
-        self.win = Tk()
+        self.isMain = True
+
+        if self.isMain:
+            self.win = Tk()
+        else:
+            self.win = Toplevel()
         self.size = cls.Vector2D()
         self.pos = cls.Vector2D()
         self.name = ""
@@ -30,6 +35,8 @@ class Editor(Window):
     def __init__(self):
         super().__init__()
 
+        self.isMain = True
+
         self.open = ttk.Button(text="open", command=self.openfile)
         self.save = ttk.Button(text="save", command=self.savefile)
 
@@ -49,7 +56,7 @@ class Editor(Window):
         self.file_menu.add_command(label="Open", command=self.openfile)
         self.file_menu.add_command(label="Save", command=self.savefile)
         self.file_menu.add_separator()
-        self.file_menu.add_command(label="Settings")
+        self.file_menu.add_command(label="Settings", command=self.openSetting)
         self.file_menu.add_command(label="Exit")
                 
         
@@ -76,7 +83,7 @@ class Editor(Window):
         self.strt.grid(column=2, row=0, sticky="ew")
         self.new.grid(column=0, row=1, sticky="ew")
         self.close.grid(column=1, row=1, sticky="ew")
-        self.note.grid(column=0, row=2, columnspan=3)
+        self.note.grid(column=0, row=2, columnspan=3, sticky="ew")
 
     def createFrame(self):
 
@@ -117,6 +124,12 @@ class Editor(Window):
         t = self.getText()
         s = t.get("1.0", END)
         return s
+
+    def openSetting(self):
+        s = SettingMenu()
+        s.packingSetting()
+        s.start()
+        
         
 
 
@@ -124,4 +137,32 @@ class MainWin(Window):
     pass
 
 class SettingMenu(Window):
-    pass
+
+    def __init__(self):
+        super().__init__()
+
+        self.isMain = False
+
+        self.notebook = ttk.Notebook(self.win)
+
+        self.graphSettings = Frame(self.notebook)
+        self.generalSettings = Frame(self.notebook)
+
+        self.generalSettings.pack()
+        self.graphSettings.pack()
+
+        self.notebook.add(self.generalSettings, text="General")
+        self.notebook.add(self.graphSettings, text="Graphics")
+        
+        self.notebook.grid(row=0, column=0, columnspan=1, rowspan=3)
+        
+
+
+    def packingGeneralSetting(self):
+
+        savingPath = ttk.Entry(self.generalSettings)
+
+
+    
+
+
