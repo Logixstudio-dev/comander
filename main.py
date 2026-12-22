@@ -5,5 +5,7 @@ import scripts.Classes
 
 
 c = Core.Core()
-
-c.startCodefromFile(input())
+print("input path from code (file)\n")
+inPath = input()
+print("programm starded!\n")
+c.startCodefromFile(inPath)
