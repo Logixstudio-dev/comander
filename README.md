@@ -1,3 +1,3 @@
 # Comander
 
-[go to site](/site/index.html)
+[go to site](https://logixstudio-dev.github.io/comander/)

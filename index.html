@@ -4,10 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet", href="site\styles.css">
+    <script>
+        function goDocs() {
+            window.location.href = 'site/pages/frame.html';
+        }
+
+        function goArchive() {
+            window.location.href = 'site/pages/archive.html';
+        }
+    </script>
     <title>Comander Site</title>
 </head>
 <body>
+    <header class="navigation">
+        <button onclick="goDocs()">Docs</button>
+        <button onclick="goArchive()">Archive</button>
+    </header>
     <div class="head">
+        <img src="scripts/assets/images/icon.png" alt="icon">
+        <p>Comander</p>
+    </div>
+    <div class="main">
         
     </div>
 </body>
