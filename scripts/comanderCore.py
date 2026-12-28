@@ -20,6 +20,7 @@ tokens  = {
     "<int>": "type",
     "<str>": "type",
     "<log>": "type",
+
     "<char>": "type",
     "<float>": "type",
     "const": "duo",
@@ -29,7 +30,19 @@ tokens  = {
     "up": "uno",
     "type": "duo",
     "_END": "go",
-    "_START": "go"
+    "_START": "go",
+
+    "lib": "duo",
+    "start": "duo",
+    "end": "zero",
+    "case": "duo",
+    "cycle": "duo",
+    "@eq@": "add",
+    "@letter@": "add",
+    "@greater@": "add",
+    "@is@": "add",
+    "@not@": "add",
+
 }
 
 class Core:
@@ -49,7 +62,7 @@ class Core:
 
         res = []
 
-        p = re.findall(r'[-+]?\d+[.]\d+|[-+]?\d+|<int>|<log>|<str>|<float>|<char>|\w+|"[^"]*"|#[^#]*#|/[^/]*/|:[^:]*:', code)
+        p = re.findall(r'[-+]?\d+[.]\d+|[-+]?\d+|<int>|<log>|<str>|<float>|<char>|\w+|"[^"]*"|#[^#]*#|/[^/]*/|:[^:]*:|@[^@]*@|\[[^\[\]]*\]', code)
 
         for i in p:
             if i in tokens:
@@ -64,6 +77,18 @@ class Core:
                 res.append([i, "data"])
             elif i.startswith('#') and i.endswith('#'):
                 pass
+            elif i.startswith('@') and i.endswith('@'):
+                if i in ("@eq@", "@letter@", "@is@", "@not@", "@greater@"):
+                    res.append([i, "add"])
+                else:
+                    print("ожидался токен или данные в позиции:" + str(i))
+                    return []
+            elif i.startswith('[') and i.endswith(']'):
+                if i in ("[or]", "[and]", "[not]"):
+                    res.append([i, "this"])
+                else:
+                    print("ожидался токен или данные в позиции:" + str(i))
+                    return []
             else:
                 print("ожидался токен или данные в позиции:" + str(i))
                 return []
@@ -81,7 +106,7 @@ class Core:
 
         self.x += 1
 
-        if typ in ("zero", "data", "type", "loop", "constant", "go"):
+        if typ in ("zero", "data", "type", "loop", "constant", "go", "add"):
             return [val]
         elif typ == "uno":
             arg = self.parseCMD(token)
@@ -111,8 +136,11 @@ class Core:
 
         if len(CMD) == 1:
 
+
             if name == "in":
                 return input()
+            elif name == "end":
+                
 
             if re.fullmatch(r'[-+]?\d+[.]\d+', name):
                 return float(name)
@@ -210,9 +238,10 @@ class Core:
                 arg = self.runCMD(CMD[1])
                 arg2 = self.runCMD(CMD[2])
                 self.stesh[arg], self.stesh[arg2] = self.stesh[arg2], self.stesh[arg]
+            else:
+                print("what this is!?")
+                return -1
 
-                
-                
 
     def run(self, code):
         c = self.parser(self.lexer(code))
@@ -234,7 +263,7 @@ class Core:
 
     def startCodefromFile(self, path):
         with open(path, 'r') as file:
-            self.run(self.parser(self.lexer(file.read())))
+            self.run(file.read())
 
 
 
